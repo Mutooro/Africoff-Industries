@@ -84,9 +84,9 @@ async function submitForm() {
           <!-- Left: Contact Details & Hubs -->
           <div class="contact-info-col">
             <span class="section-label">Direct Communication</span>
-            <!-- <h2 class="section-title">
-              Our Locations & <em>Operating Hubs</em>
-            </h2> -->
+            <h2 class="section-title">
+              Our Locations &amp; <em>Operating Hubs</em>
+            </h2>
             <p class="lead" style="margin-bottom: 2rem;">
               Reach our trade and agronomy teams directly via email, phone, WhatsApp, or schedule an origin visit to our processing mills in Uganda.
             </p>

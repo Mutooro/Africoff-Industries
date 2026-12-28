@@ -4,7 +4,7 @@ import { BookOpen, Sprout, Coins, Satellite, Users, HeartPulse, Handshake, Arrow
 
 useSeoMeta({
   title: 'Out-Growers Scheme & Farmer Prosperity · AFRICOFF Industries',
-  description: 'Empowering over 5,000 smallholder coffee farming families across Uganda with agronomy training, micro-input financing, and guaranteed premium market access.',
+  description: 'Working with over 5,000 registered smallholder coffee farming families across Uganda through agronomy training, nursery seedlings, and quality-tiered off-take contracts.',
 })
 
 const schemePillars = [
@@ -15,18 +15,18 @@ const schemePillars = [
   },
   {
     icon: Sprout,
-    title: 'Certified Seedlings & Inputs',
-    desc: 'Subsidized distribution of high-yield, disease-tolerant coffee seedlings, organic bio-fertilizers, and essential pruning gear.',
+    title: 'Disease-Tolerant Seedlings & Inputs',
+    desc: 'Distribution of high-yield, CWD-resistant coffee seedlings from our Kakiri nursery, organic bio-fertilizers, and essential pruning gear.',
   },
   {
     icon: Coins,
-    title: 'Transparent Pricing & Living Wage',
-    desc: 'Cash-on-delivery payments with additional quality loyalty bonuses paid out directly to farming households without delay.',
+    title: 'Transparent, Quality-Tiered Pricing',
+    desc: 'Cash-on-delivery payments with quality bonuses paid directly to farming households without delay.',
   },
   {
     icon: Satellite,
     title: 'Free EUDR Polygon Mapping',
-    desc: 'We map and certify farmers’ land parcels with GPS polygons at no cost to the farmer, guaranteeing international market continuity.',
+    desc: 'We survey farmers’ land parcels with GPS polygons at no cost to the farmer, helping maintain EU and international market access.',
   },
   {
     icon: Users,

@@ -1,7 +1,10 @@
 <template>
   <div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <SiteHeader />
-    <main><slot /></main>
+    <main id="main-content"><slot /></main>
     <SiteFooter />
+    <CookieBanner />
+    <WhatsappChatbot />
   </div>
 </template>

@@ -1,84 +1,25 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
-import { ArrowUpRight, Leaf, Coffee, Satellite, Lock } from '@lucide/vue'
+import { ArrowUpRight, Lock } from '@lucide/vue'
 
 interface Props {
   badgeText?: string
-  titlePrefix?: string
-  rotatingWords?: string[]
-  titleSuffix?: string
+  title?: string
   description?: string
   primaryBtnText?: string
   primaryBtnLink?: string
   secondaryBtnText?: string
   secondaryBtnLink?: string
-  typingSpeed?: number
-  deletingSpeed?: number
-  pauseDuration?: number
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  badgeText: 'Sustainable Coffee Value Chains · Uganda',
-  titlePrefix: 'Exceptional',
-  rotatingWords: () => ['Ugandan Coffee', 'Arabica & Robusta', 'Specialty Lots', 'Highland Harvests'],
-  titleSuffix: 'Built for a Sustainable Future.',
+withDefaults(defineProps<Props>(), {
+  badgeText: 'Mount Elgon · Rwenzori · Lake Victoria Basin',
+  title: 'Traceable Ugandan coffee, from smallholder farm to your roastery.',
   description:
-    'From smallholder farms to global markets, AFRICOFF delivers traceable, specialty-grade coffee that creates lasting value for growers and buyers alike.',
-  primaryBtnText: 'Explore Our Coffee',
-  primaryBtnLink: '/products',
-  secondaryBtnText: 'Our Out-Growers',
+    'We work with smallholders in Mount Elgon, the Rwenzori and across Uganda to supply Arabica and Robusta with farm-level location data.',
+  primaryBtnText: 'Request green samples',
+  primaryBtnLink: '/contact?product=Green%20Coffee%20Samples',
+  secondaryBtnText: 'Join as a farmer',
   secondaryBtnLink: '/out-growers',
-  typingSpeed: 90,
-  deletingSpeed: 45,
-  pauseDuration: 2200,
-})
-
-const displayText = ref('')
-const currentWordIndex = ref(0)
-const isDeleting = ref(false)
-const isPaused = ref(false)
-let timer: ReturnType<typeof setTimeout> | null = null
-
-const currentTargetWord = computed(() => {
-  return props.rotatingWords[currentWordIndex.value] || ''
-})
-
-const tick = () => {
-  const currentWord = currentTargetWord.value
-
-  if (isDeleting.value) {
-    displayText.value = currentWord.substring(0, displayText.value.length - 1)
-  } else {
-    displayText.value = currentWord.substring(0, displayText.value.length + 1)
-  }
-
-  let delay = isDeleting.value ? props.deletingSpeed : props.typingSpeed
-
-  if (!isDeleting.value && displayText.value === currentWord) {
-    isPaused.value = true
-    delay = props.pauseDuration
-    isDeleting.value = true
-  } else if (isDeleting.value && displayText.value === '') {
-    isPaused.value = false
-    isDeleting.value = false
-    currentWordIndex.value = (currentWordIndex.value + 1) % props.rotatingWords.length
-    delay = 350
-  } else {
-    isPaused.value = false
-  }
-
-  timer = setTimeout(tick, delay)
-}
-
-onMounted(() => {
-  if (props.rotatingWords.length > 0) {
-    displayText.value = props.rotatingWords[0].substring(0, 1)
-    timer = setTimeout(tick, props.typingSpeed)
-  }
-})
-
-onUnmounted(() => {
-  if (timer) clearTimeout(timer)
 })
 </script>
 
@@ -101,19 +42,9 @@ onUnmounted(() => {
             <span class="badge-text">{{ badgeText }}</span>
           </div>
 
-          <!-- Headline with Typewriter Dynamic Text -->
+          <!-- Headline -->
           <h1 class="hh-title">
-            <span class="title-prefix">{{ titlePrefix }} </span>
-            <span class="typewriter-box">
-              <span class="dynamic-highlight">{{ displayText }}</span>
-              <span
-                class="dynamic-caret"
-                :class="{ 'caret-paused': isPaused }"
-                aria-hidden="true"
-              />
-            </span>
-            <br />
-            <span class="title-suffix">{{ titleSuffix }}</span>
+            Traceable <span class="dynamic-highlight">Ugandan coffee</span>, from smallholder farm to your roastery.
           </h1>
 
           <!-- Subtitle / Value Prop -->
@@ -162,11 +93,11 @@ onUnmounted(() => {
               </div>
               <div class="browser-address">
                 <Lock :size="13" :stroke-width="2" />
-                <span>africoff.industries/traceability</span>
+                <span>Example · Lot Traceability View</span>
               </div>
               <div class="trace-status-chip">
                 <span class="chip-dot" />
-                <span>EUDR VERIFIED</span>
+                <span>EXAMPLE DATA</span>
               </div>
             </div>
 
@@ -175,12 +106,12 @@ onUnmounted(() => {
               <!-- Top Metrics Bar -->
               <div class="trace-metrics">
                 <div class="metric-card">
-                  <span class="metric-label">SCA Cup Score</span>
-                  <div class="metric-val">86.5 <span class="trend-up">↑ 2 pts</span></div>
+                  <span class="metric-label">Sample Lot Cup Score (2025/26)</span>
+                  <div class="metric-val">86.5 SCA</div>
                 </div>
                 <div class="metric-card">
-                  <span class="metric-label">Active Farmers</span>
-                  <div class="metric-val">5,000+ <span class="trend-up">↑ 12%</span></div>
+                  <span class="metric-label">Registered Farmers (2025/26)</span>
+                  <div class="metric-val">5,000+</div>
                 </div>
               </div>
 
@@ -190,9 +121,9 @@ onUnmounted(() => {
                   <div class="step-badge">01</div>
                   <div class="step-info">
                     <h4>Cherry Intake</h4>
-                    <p>Mount Elgon lot received &amp; weighed</p>
+                    <p>Mount Elgon lot weighed &amp; farmer ID logged</p>
                   </div>
-                  <span class="step-status">Verified</span>
+                  <span class="step-status">Logged</span>
                 </div>
 
                 <div class="lot-connector" />
@@ -201,7 +132,7 @@ onUnmounted(() => {
                   <div class="step-badge">02</div>
                   <div class="step-info">
                     <h4>Quality Analysis</h4>
-                    <p>Cupping &amp; grading in progress</p>
+                    <p>Kampala lab cupping &amp; moisture check</p>
                   </div>
                   <span class="step-status running">86.5 SCA</span>
                 </div>
@@ -211,17 +142,17 @@ onUnmounted(() => {
                 <div class="lot-step">
                   <div class="step-badge">03</div>
                   <div class="step-info">
-                    <h4>Export Dispatch</h4>
-                    <p>GeoJSON docs &amp; due-diligence filed</p>
+                    <h4>Export Package</h4>
+                    <p>GeoJSON polygons ready for your EU DDS</p>
                   </div>
-                  <span class="step-status queued">Scheduled</span>
+                  <span class="step-status queued">Ready</span>
                 </div>
               </div>
 
               <!-- Floating Live Activity Pill -->
               <div class="trace-pill">
                 <span class="pill-dot" />
-                <span>1,847 farm polygons verified this season</span>
+                <span>1,847 farm polygons GPS-verified in 2025/26 season</span>
               </div>
             </div>
           </div>

@@ -1,130 +1,43 @@
 <script setup lang="ts">
-import { coreValues } from '~/data/site'
-import { ArrowUpRight, ArrowRight, Coffee, Check } from '@lucide/vue'
+import { testimonials } from '~/data/site'
+import { ArrowUpRight, ArrowRight, Quote } from '@lucide/vue'
 
 useSeoMeta({
-  title: 'AFRICOFF Industries — Sustainable Coffee Value Chains in Uganda',
-  description: 'AFRICOFF Industries connects Ugandan coffee smallholders with modern agro-processing, EUDR-compliant polygon traceability, and premium global markets.',
+  title: 'AFRICOFF Industries — Traceable Ugandan Coffee From Farm to Roastery',
+  description: 'AFRICOFF Industries works with smallholders in Mount Elgon, the Rwenzori and across Uganda to supply traceable Arabica and Robusta with farm-level location data.',
 })
+
+const farmerStory = testimonials[1]
 </script>
 
 <template>
   <div>
-    
+    <!-- 1. Headline, one-sentence description, and two audience buttons -->
     <HomeHero />
 
-    <!-- Stats Bar -->
-    <!-- <StatsCounter /> -->
+    <!-- 2. Four verified, dated figures (2025/26 season) -->
+    <StatsCounter />
 
-    <!-- Featured coffee story video -->
-    <section class="home-video-section py-section-sm bg-cream" aria-labelledby="home-video-title">
-      <div class="shell home-video-layout">
-        <div class="home-video-copy">
-          <span class="section-label">From Uganda's coffee story</span>
-          <h2 id="home-video-title" class="section-title">
-            The AFRICOFF <em>Coffee Story</em>
-          </h2>
-          <p>
-            See the care behind every lot, from the people who grow and prepare Uganda's coffee to the quality that reaches our partners.
-          </p>
-        </div>
+    <!-- 3. Coffees: origin, grade, process and score -->
+    <CoffeeOfferings />
 
-        <div class="home-video-frame">
-          <noscript>
-            <img src="/assets/images/coffee-sorting.webp" alt="Sorting Ugandan green coffee" loading="lazy" />
-          </noscript>
-          <!-- Own AFRICOFF footage (coffee export operations). Client-only mount keeps
-               autoplay behaviour consistent across SSR hydration. -->
-          <ClientOnly>
-            <video
-              src="/assets/images/field_imgs/export_coffee.mp4"
-              title="AFRICOFF coffee export operations"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-            />
-          </ClientOnly>
-        </div>
-      </div>
-    </section>
+    <!-- Tagline reveal -->
+    <TaglineReveal />
 
-    <!-- About Section with Asymmetric Image Layering -->
-    <section id="about" class="py-section-lg bg-offwhite">
-      <div class="shell">
-        <div class="about-grid">
-          <!-- Left: Layered Imagery -->
-          <div class="about-images">
-            <img
-              src="/assets/images/coffee-beans2.jpeg"
-              alt="Coffee cherries growing on a coffee tree"
-              class="about-img-main"
-              loading="lazy"
-            />
-            <img
-              src="/assets/images/coffee-sorting.webp"
-              alt="Workers sorting coffee cherries after harvest"
-              class="about-img-accent"
-              loading="lazy"
-            />
-            <div class="about-badge-floating">
-              <div class="badge-icon"><Coffee :size="22" :stroke-width="2" /></div>
-              <div>
-                <div class="badge-text-title">Specialty Origin</div>
-                <div class="badge-text-val">Mount Elgon & Rwenzori</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Text & Values -->
-          <div class="about-text-col">
-            <span class="section-label">About AFRICOFF Industries</span>
-            <h3 class="section-title">
-              Pioneering Modern Agribusiness and <em>Farmer Prosperity in Uganda</em>
-            </h3>
-            <p class="lead" style="margin-bottom: 1.25rem;">
-              AFRICOFF Industries (U) Limited is an integrated coffee processing and export enterprise committed to creating ethical, sustainable value chains from cherry to cup.
-            </p>
-            <p style="margin-bottom: 1.75rem;">
-              Working directly with farming communities in Uganda's renowned high-altitude regions, we provide fair-price off-take contracts, climate-smart agronomy training, and precision wet and dry milling to deliver exceptional coffee beans to the world market.
-            </p>
-
-            <!-- Core Values Pills -->
-            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 2.2rem;">
-              <span v-for="val in coreValues.slice(0, 4)" :key="val.title" class="value-pill">
-                <Check :size="13" :stroke-width="3" /> {{ val.title }}
-              </span>
-            </div>
-
-            <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap;">
-              <NuxtLink to="/about" class="btn-primary">
-                <span>Our Story & Mission</span>
-                <ArrowRight class="btn-icon" :size="18" :stroke-width="2.5" />
-              </NuxtLink>
-              <NuxtLink to="/out-growers" class="text-link">
-                Smallholder impact <span><ArrowRight :size="16" :stroke-width="2.5" /></span>
-              </NuxtLink>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Grid with 3D Flip Cards -->
+    <!-- 4. How it works: Grow, Process, Trace, Sell -->
     <ServicesGrid />
 
-    <!-- EUDR & Traceability Spotlight Band -->
-    <section class="py-section bg-forest">
+    <!-- 5. Traceability and EUDR evidence -->
+    <section class="py-section bg-forest" aria-labelledby="eudr-heading">
       <div class="shell">
         <div class="eudr-spotlight-grid">
           <div>
-            <span class="section-label light">Regulatory & Climate Leadership</span>
-            <!-- <h2 class="section-title light">
-              100% Verified <em>EUDR Traceability</em> From Plot to Port
-            </h2> -->
+            <span class="section-label light">Traceability &amp; EUDR Evidence</span>
+            <h2 id="eudr-heading" class="section-title light">
+              Farm-level geolocation data for <em>your EUDR due diligence</em>
+            </h2>
             <p class="section-subtitle light" style="margin-bottom: 2rem;">
-              In strict adherence to the European Union Deforestation Regulation (EUDR), AFRICOFF maps every farm polygon using high-precision GIS satellite systems to ensure zero deforestation after December 31, 2020.
+              Our GIS team surveys smallholder farm boundaries and checks each plot against satellite forest-cover data for no deforestation after 31 December 2020, providing the geolocation and traceability data your due diligence statement needs.
             </p>
 
             <div class="eudr-points">
@@ -132,28 +45,28 @@ useSeoMeta({
                 <div class="point-num">01</div>
                 <div>
                   <h4>GPS Polygon Boundary Surveys</h4>
-                  <p>Every smallholder farm is digitally mapped and recorded into our centralized traceability ledger.</p>
+                  <p>1,847 out-grower plots polygon-verified in the 2025/26 season by our Kampala land-survey and field teams; remaining registered plots are in active mapping.</p>
                 </div>
               </div>
               <div class="eudr-point">
                 <div class="point-num">02</div>
                 <div>
-                  <h4>Historical Satellite Risk Verification</h4>
-                  <p>Continuous deforestation risk checks verified against European Union observatory reference data.</p>
+                  <h4>31 December 2020 Cut-Off Check</h4>
+                  <p>Polygon boundaries are cross-checked against EU Observatory and public forest-cover reference layers for no deforestation after 31 December 2020.</p>
                 </div>
               </div>
               <div class="eudr-point">
                 <div class="point-num">03</div>
                 <div>
-                  <h4>Container Due-Diligence Passports</h4>
-                  <p>Complete export documentation including GeoJSON lot coordinates and verifiable farmer IDs.</p>
+                  <h4>Export GeoJSON Lot Packages</h4>
+                  <p>Each export lot ships with GeoJSON farm coordinates, harvest dates, and washing-station intake logs so EU operators can file their due diligence statement.</p>
                 </div>
               </div>
             </div>
 
             <div style="margin-top: 2.5rem;">
               <NuxtLink to="/activities" class="btn-gold">
-                <span>Explore EUDR Architecture</span>
+                <span>See EUDR mapping process</span>
                 <ArrowUpRight class="btn-icon" :size="18" :stroke-width="2.5" />
               </NuxtLink>
             </div>
@@ -163,31 +76,31 @@ useSeoMeta({
             <div class="visual-glass-card">
               <div class="card-status-pill">
                 <span class="pulse-dot" style="background: var(--sage); box-shadow: 0 0 8px var(--sage);" />
-                <span>TRACEABILITY SYSTEM ACTIVE</span>
+                <span>EXAMPLE · LOT TRACEABILITY RECORD</span>
               </div>
-              <h3>Digital Lot Certificate #UG-ELG-2026</h3>
+              <h3>Example Lot Certificate #UG-ELG-2026</h3>
               <div class="lot-meta-grid">
                 <div>
-                  <span class="meta-label">Origin:</span>
+                  <span class="meta-label">Origin</span>
                   <span class="meta-val">Mount Elgon, Uganda</span>
                 </div>
                 <div>
-                  <span class="meta-label">Altitude:</span>
+                  <span class="meta-label">Altitude</span>
                   <span class="meta-val">1,850m ASL</span>
                 </div>
                 <div>
-                  <span class="meta-label">Variety:</span>
+                  <span class="meta-label">Variety</span>
                   <span class="meta-val">SL-14 / SL-28 Arabica</span>
                 </div>
                 <div>
-                  <span class="meta-label">Deforestation Risk:</span>
-                  <span class="meta-val" style="color: var(--sage-light);">0.00% (Compliant)</span>
+                  <span class="meta-label">Forest-Cover Check</span>
+                  <span class="meta-val" style="color: var(--sage-light);">No deforestation after 31 Dec 2020</span>
                 </div>
               </div>
               <div class="polygon-visual-mock">
                 <div class="map-grid-line" />
                 <div class="map-polygon" />
-                <span class="polygon-tag">GPS Polygon Verified</span>
+                <span class="polygon-tag">Example GPS Polygon (GeoJSON)</span>
               </div>
             </div>
           </div>
@@ -195,17 +108,76 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- Projects & Initiatives Showcase -->
-    <ProjectsShowcase />
+    <!-- 6. Farmer impact, with one real story & captioned photography -->
+    <section class="py-section bg-offwhite" aria-labelledby="impact-story-heading">
+      <div class="shell">
+        <div class="impact-story-grid">
+          <div class="impact-copy">
+            <span class="section-label">Farmer Impact &amp; Operations</span>
+            <h2 id="impact-story-heading" class="section-title">
+              Built with Ugandan growers, <em>from nursery to cup</em>
+            </h2>
+            <p class="lead" style="margin-bottom: 1.5rem;">
+              We work directly with farming communities across Mount Elgon, the Rwenzori, and central Uganda—combining Kakiri nursery seedlings, field agronomy, and quality-tiered payments.
+            </p>
 
-    <!-- Strategic Objectives Matrix -->
-    <ObjectivesSection />
+            <blockquote v-if="farmerStory" class="farmer-quote-card">
+              <Quote :size="20" class="quote-icon" aria-hidden="true" />
+              <p>“{{ farmerStory.quote }}”</p>
+              <footer>
+                <strong>{{ farmerStory.author }}</strong> · {{ farmerStory.role }}, {{ farmerStory.location }}
+              </footer>
+            </blockquote>
 
-    <!-- FAQ Accordion -->
+            <div class="impact-links">
+              <NuxtLink to="/out-growers" class="btn-primary">
+                <span>Join as a farmer</span>
+                <ArrowRight class="btn-icon" :size="18" :stroke-width="2.5" />
+              </NuxtLink>
+              <NuxtLink to="/impact" class="text-link">
+                Read our impact &amp; programs <span><ArrowRight :size="16" :stroke-width="2.5" /></span>
+              </NuxtLink>
+            </div>
+          </div>
+
+          <div class="field-gallery">
+            <figure class="gallery-card">
+              <img src="/assets/images/women.jpeg" alt="Women coffee farmers sorting harvested cherries" loading="lazy" />
+              <figcaption>Women-led producer group sorting ripe cherries at harvest</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="/assets/images/lab_test01.jpeg" alt="AFRICOFF Kampala cupping and moisture analysis laboratory" loading="lazy" />
+              <figcaption>Pre-shipment cupping and moisture checks at our Kampala lab</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="/assets/images/nursery-bed.jpeg" alt="Coffee seedlings at AFRICOFF Kakiri nursery bed" loading="lazy" />
+              <figcaption>Coffee seedlings raised at our Kakiri nursery bed along Hoima Road</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <ClientOnly>
+                <video
+                  src="/assets/images/field_imgs/export_coffee.mp4"
+                  title="AFRICOFF coffee export operations"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                />
+                <template #fallback>
+                  <img src="/assets/images/picking.jpg" alt="Coffee harvest in Uganda" loading="lazy" />
+                </template>
+              </ClientOnly>
+              <figcaption>Export bag preparation and lot inspection in Kampala</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Short FAQ and contact form -->
     <FaqSection />
-
-    <!-- Call To Action -->
-    <CallToAction />
+    <HomeContactSection />
   </div>
 </template>
 
@@ -217,53 +189,6 @@ useSeoMeta({
   background: var(--eudr-tint);
   box-shadow: 0 0 0 0 rgba(220, 252, 231, 0.7);
   animation: pulseDot 2.2s infinite;
-}
-
-/* Featured video */
-.home-video-layout {
-  display: grid;
-  grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr);
-  gap: 4rem;
-  align-items: center;
-}
-
-.home-video-copy {
-  max-width: 30rem;
-}
-
-.home-video-copy .section-title {
-  margin-bottom: 1rem;
-}
-
-.home-video-copy p {
-  margin-bottom: 1.25rem;
-}
-
-.home-video-copy .text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--gold-ink);
-  font-weight: 700;
-}
-
-.home-video-frame {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--forest-dark);
-  border: 1px solid rgba(16, 56, 30, 0.18);
-  border-radius: 18px;
-  box-shadow: var(--card-shadow-hover);
-}
-
-.home-video-frame iframe,
-.home-video-frame video,
-.home-video-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  object-fit: cover;
 }
 
 @keyframes pulseDot {
@@ -315,7 +240,7 @@ useSeoMeta({
 }
 
 .eudr-point p {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.92rem;
   line-height: 1.55;
 }
@@ -325,7 +250,7 @@ useSeoMeta({
   border: 1px solid rgba(212, 163, 56, 0.35);
   backdrop-filter: blur(20px);
   border-radius: 24px;
-  padding: 2.5rem;
+  padding: 2.25rem;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
 }
 
@@ -336,25 +261,25 @@ useSeoMeta({
   background: rgba(165, 209, 172, 0.15);
   border: 1px solid rgba(165, 209, 172, 0.35);
   color: var(--sage-light);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 0.35rem 0.85rem;
   border-radius: 100px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .visual-glass-card h3 {
   color: #ffffff;
-  font-size: 1.35rem;
-  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
 }
 
 .lot-meta-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   background: rgba(0, 0, 0, 0.2);
   padding: 1.25rem;
   border-radius: 14px;
@@ -363,7 +288,7 @@ useSeoMeta({
 
 .meta-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.6);
   margin-bottom: 0.2rem;
@@ -372,12 +297,12 @@ useSeoMeta({
 .meta-val {
   font-family: var(--mono-font);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #ffffff;
 }
 
 .polygon-visual-mock {
-  height: 140px;
+  height: 135px;
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(31, 84, 47, 0.5), rgba(10, 36, 19, 0.9));
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -400,7 +325,7 @@ useSeoMeta({
 .polygon-tag {
   position: relative;
   z-index: 2;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #ffffff;
   background: rgba(10, 36, 19, 0.85);
@@ -409,19 +334,87 @@ useSeoMeta({
   border: 1px solid var(--gold);
 }
 
+/* Farmer Impact & Story */
+.impact-story-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.farmer-quote-card {
+  background: var(--cream);
+  border: 1.5px solid var(--parchment-border);
+  border-radius: 14px;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.quote-icon {
+  color: var(--gold-ink);
+  margin-bottom: 0.5rem;
+}
+
+.farmer-quote-card p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--forest);
+  margin-bottom: 0.75rem;
+}
+
+.farmer-quote-card footer {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.impact-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.field-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gallery-card {
+  background: var(--cream);
+  border: var(--card-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.gallery-card img,
+.gallery-card video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card figcaption {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 500;
+}
+
 @media (max-width: 1024px) {
-  .eudr-spotlight-grid {
+  .eudr-spotlight-grid,
+  .impact-story-grid {
     grid-template-columns: 1fr;
-    gap: 3.5rem;
+    gap: 2.75rem;
   }
+}
 
-  .home-video-layout {
+@media (max-width: 560px) {
+  .field-gallery,
+  .lot-meta-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .home-video-copy {
-    max-width: 42rem;
   }
 }
 </style>

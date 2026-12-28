@@ -59,11 +59,10 @@ export const siteConfig = {
 }
 
 export const stats = [
-  { num: '5,000+', label: 'Smallholder Farmers Supported', desc: 'Active Arabica & Natural Uganda Robusta (NUR) out-growers across Uganda' },
-  { num: '100%', label: 'EUDR & Traceability Compliant', desc: 'Polygon-mapped plots with zero-deforestation verification' },
-  { num: '40%+', label: 'Women-Led Producer Groups', desc: 'Targeted empowerment and financial inclusion initiatives' },
-  { num: 'Grade A', label: 'Export Quality Standard', desc: 'Rigorous cupping and precision grading for specialty markets' },
-  { num: '15+', label: 'Global Market Destinations', desc: 'Supplying roasters and importers across Europe, America & Asia' },
+  { num: '5,000+', label: 'Registered Smallholders (2025/26)', desc: 'Arabica & Natural Uganda Robusta (NUR) out-growers across Uganda' },
+  { num: '1,847', label: 'Polygons Verified (2025/26)', desc: 'GPS-surveyed plots checked for no deforestation after 31 December 2020; remaining plots in active mapping' },
+  { num: '86.5 SCA', label: 'Elgon Washed AA (2025/26)', desc: 'Average cupping score across Mount Elgon washed micro-lots' },
+  { num: '100%', label: 'Pre-Shipment Cupped', desc: 'Every export lot moisture-tested and cupped at our Kampala lab' },
 ]
 
 export const activities: Activity[] = [
@@ -74,7 +73,7 @@ export const activities: Activity[] = [
     category: 'farming',
     shortDesc: 'Establishing and managing eco-conscious coffee plantations with regenerative agriculture for Arabica and Robusta.',
     fullDesc: 'We champion climate-smart agroforestry, shade-tree planting, and organic soil regeneration. Our agronomy teams support plantations across Mount Elgon and the Rwenzori foothills.',
-    features: ['High-altitude shade-grown Arabica & robust lowland varieties', 'Certified nursery seedlings and organic soil nourishment', 'Integrated pest and disease management systems'],
+    features: ['High-altitude shade-grown Arabica & robust lowland varieties', 'Disease-tolerant seedlings from our Kakiri nursery & organic soil care', 'Integrated pest and disease management systems'],
     icon: Sprout,
     image: '/assets/images/coffee-beans2.jpeg',
   },
@@ -105,9 +104,9 @@ export const activities: Activity[] = [
     id: 'traceability',
     title: 'EUDR Compliance & Geolocation Traceability',
     category: 'traceability',
-    shortDesc: 'End-to-end digital polygon mapping and due-diligence reporting guaranteeing deforestation-free coffee.',
-    fullDesc: 'Every harvest batch is mapped to GPS farmer farm polygons, ensuring total compliance with the EU Deforestation Regulation (EUDR) and transparent buyer verification.',
-    features: ['GPS farm polygon boundary mapping', 'Satellite deforestation risk analysis since Dec 2020', 'Digital lot passports from cherry to shipping container'],
+    shortDesc: 'End-to-end digital polygon mapping to provide the geolocation and traceability data your EUDR due diligence statement needs.',
+    fullDesc: 'Every surveyed harvest batch is mapped to GPS farm polygons and checked against satellite forest-cover data for no deforestation after 31 December 2020, giving EU buyers the lot data required for their due diligence statement.',
+    features: ['GPS farm polygon boundary mapping', 'Satellite forest-cover check (no deforestation after 31 December 2020)', 'GeoJSON lot packages from washing station to shipping container'],
     icon: Satellite,
     image: '/assets/images/34.jpg',
   },
@@ -140,7 +139,7 @@ export const activities: Activity[] = [
     category: 'trading',
     shortDesc: 'Sourcing high-quality coffee beans from partner growers and suppliers at fair, transparent prices.',
     fullDesc: 'Our purchasing teams operate at farm-gate and in regional collection centres, promoting fair trade practices and improving the livelihoods of smallholder farmers — with a deliberate focus on women farmers.',
-    features: ['Farm-gate and collection-centre purchasing across Elgon & Rwenzori', 'Quality-tiered pricing with prompt, transparent payments', 'Fair-trade sourcing standards applied to every lot'],
+    features: ['Farm-gate and collection-centre purchasing across Elgon & Rwenzori', 'Quality-tiered pricing with prompt, transparent payments', 'Written purchase receipts (Fairtrade certification targeted)'],
     icon: HandCoins,
     image: '/assets/images/bwana_coffee.jpg',
   },
@@ -159,8 +158,8 @@ export const activities: Activity[] = [
 
 export const strategicObjectives = [
   { num: '01', title: 'Quality & Premium Grading', text: 'Enforcing strict cup testing (SCA score 84+) and defect-free sorting across every harvested lot.' },
-  { num: '02', title: 'Farmer Equity & Living Incomes', text: 'Guaranteeing transparent, premium floor prices and loyalty dividends to out-grower smallholders.' },
-  { num: '03', title: 'EUDR & Zero Deforestation', text: 'Deploying GPS plot verification to protect Uganda’s natural forest canopies and biodiversity.' },
+  { num: '02', title: 'Farmer Equity & Transparent Pricing', text: 'Offering transparent, quality-tiered farm-gate prices and prompt payments to out-grower smallholders.' },
+  { num: '03', title: 'EUDR & Forest Protection', text: 'Deploying GPS plot verification to check for no deforestation after 31 December 2020 and protect Uganda’s forest canopies.' },
   { num: '04', title: 'Women & Youth Empowerment', text: 'Facilitating land-access initiatives, leadership training, and equal financial payouts for women farmers.' },
   { num: '05', title: 'Domestic Value Retention', text: 'Expanding local roasting and packaging infrastructure to capture maximum economic value domestically.' },
   { num: '06', title: 'Global Trade Partnerships', text: 'Building enduring direct-trade bridges with roasters and ethical green coffee importers worldwide.' },
@@ -200,13 +199,13 @@ export const projects: Project[] = [
   },
   {
     id: 'eudr-mapping',
-    title: 'National Polygon Traceability Network',
+    title: 'Polygon Traceability Network',
     category: 'Traceability',
-    summary: 'Digital registration and GIS satellite mapping of over 5,000 farm plots to fulfill EUDR zero-deforestation compliance.',
-    metric: '100%',
-    metricLabel: 'Plots Digitally Mapped',
+    summary: '1,847 out-grower plots GPS-verified in the 2025/26 season as we expand polygon mapping across our 5,000+ registered farmer network for no deforestation after 31 December 2020.',
+    metric: '1,847',
+    metricLabel: 'Polygons Verified (2025/26)',
     image: '/assets/images/34.jpg',
-    tags: ['EUDR Ready', 'GIS Polygons', 'Zero Deforestation'],
+    tags: ['EUDR Data Ready', 'GIS Polygons', 'Post-2020 Cut-Off'],
   },
 ]
 
@@ -497,34 +496,34 @@ export const researchDevelopment = {
 
 export const faqs: FaqItem[] = [
   {
-    category: 'Nursery & Seedlings',
-    question: 'Do you sell coffee seedlings, and which Robusta varieties do you offer?',
-    answer: 'Yes. Through our nursery bed in Kakiri (along Hoima Road) we supply certified, high-yield coffee seedlings to out-growers and commercial plantings. For Robusta we offer our CWD-resistant varieties — CWD-r KR-1 through CWD-r KR-10 — bred for tolerance to Coffee Wilt Disease, alongside quality Arabica seedlings, with planting guidance and post-planting agronomy follow-up.',
-  },
-  {
     category: 'Sourcing & Export',
     question: 'What coffee varieties and grades does AFRICOFF export?',
     answer: 'We supply green coffee beans including Bugisu Arabica (Grades AA, AB, PB), Rwenzori Natural Drugar, and Natural Uganda Robusta (NUR) in Screen 12, Screen 15, and Screen 18 grades. We also offer custom micro-lots and specialty roasted beans.',
   },
   {
-    category: 'Compliance',
-    question: 'How does AFRICOFF comply with the EU Deforestation Regulation (EUDR)?',
-    answer: 'All out-grower farms within our network are digitally surveyed with GPS polygon coordinates. We verify zero deforestation against Dec 31, 2020 baseline satellite data, providing full due diligence statements and digital traceability for every container.',
-  },
-  {
-    category: 'Out-Growers',
-    question: 'How do smallholder farmers join the AFRICOFF Out-Growers Scheme?',
-    answer: 'Farmers with existing coffee plots anywhere in Uganda can register with our field team — we run out-grower schemes for both Arabica (Mount Elgon & Rwenzori) and Natural Uganda Robusta (NUR) across the country. Membership includes free agronomy training, soil analysis, access to subsidized seedlings, and premium guaranteed off-take contracts.',
-  },
-  {
     category: 'Quality & Samples',
     question: 'Can international buyers request green coffee samples?',
-    answer: 'Yes. We provide sample sets (300g - 1kg green coffee) with official cupping scores and moisture/density analysis via DHL/FedEx to registered importers and roasters worldwide.',
+    answer: 'Yes. We provide sample sets (300g – 1kg green coffee) with official cupping scores and moisture/density analysis via DHL/FedEx to registered importers and roasters worldwide.',
   },
   {
     category: 'Logistics',
     question: 'What are your minimum order quantities (MOQ) and shipping terms?',
     answer: 'Our standard export volume is 1 FCL (Full Container Load = approx. 320 x 60kg bags in GrainPro liners). For specialty micro-lots, we accommodate smaller consolidated pallets under FOB Mombasa, CIF destination, or FOT (Free On Truck) Kampala terms.',
+  },
+  {
+    category: 'Compliance',
+    question: 'How does AFRICOFF support EU Deforestation Regulation (EUDR) due diligence?',
+    answer: 'Our GIS and field teams survey out-grower farm boundaries with GPS polygons and check them against satellite forest-cover data for no deforestation after 31 December 2020, providing the geolocation and traceability data your due diligence statement needs.',
+  },
+  {
+    category: 'Out-Growers',
+    question: 'How do smallholder farmers join the AFRICOFF Out-Growers Scheme?',
+    answer: 'Farmers with existing coffee plots anywhere in Uganda can register with our field team — we run out-grower schemes for both Arabica (Mount Elgon & Rwenzori) and Natural Uganda Robusta (NUR) across the country. Membership includes agronomy training, soil guidance, access to nursery seedlings, and quality-tiered off-take contracts.',
+  },
+  {
+    category: 'Nursery & Seedlings',
+    question: 'Do you sell coffee seedlings, and which Robusta varieties do you offer?',
+    answer: 'Yes. Through our nursery bed in Kakiri (along Hoima Road) we supply disease-tolerant, high-yield coffee seedlings to out-growers and commercial plantings. For Robusta we offer CWD-resistant varieties — CWD-r KR-1 through CWD-r KR-10 — bred for tolerance to Coffee Wilt Disease, alongside Arabica seedlings, with planting guidance and post-planting agronomy follow-up.',
   },
 ]
 

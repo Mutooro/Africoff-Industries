@@ -15,7 +15,7 @@ useSeoMeta({
         <div class="page-intro-inner">
           <span class="section-label">Sustainability & ESG</span>
           <h1>Driving Climate Action & <em>Equitable Prosperity</em> in Uganda</h1>
-          <p>Balancing commercial coffee excellence with genuine ecological regeneration, women farmer empowerment, and strict EUDR deforestation-free compliance.</p>
+          <p>Balancing commercial coffee excellence with ecological regeneration, women farmer empowerment, and farm-level EUDR traceability (no deforestation after 31 December 2020).</p>
         </div>
       </div>
     </section>
@@ -52,12 +52,12 @@ useSeoMeta({
           <!-- Pillar 2 -->
           <div class="impact-pillar-card">
             <div class="pillar-top-badge"><Satellite :size="13" :stroke-width="2.5" /> Traceability & Compliance</div>
-            <h3>100% Zero-Deforestation (EUDR) Verification</h3>
+            <h3>EUDR Polygon Verification (2025/26 Season)</h3>
             <p>
-              Our GIS mapping team surveys every farmer parcel to generate certified digital polygons. We cross-reference historical satellite imagery against the December 31, 2020 cutoff date to guarantee that not a single cherry is sourced from deforested land.
+              Our GIS mapping team surveys out-grower parcels with GPS polygons and checks them against satellite forest-cover data for no deforestation after 31 December 2020, providing the geolocation data EU buyers need for their due diligence statements.
             </p>
             <div class="impact-stat-pill">
-              <strong>5,000+</strong> Farm Polygons Digitally Mapped
+              <strong>1,847</strong> Farm Polygons Verified (2025/26)
             </div>
           </div>
 
@@ -66,7 +66,7 @@ useSeoMeta({
             <div class="pillar-top-badge"><Users :size="13" :stroke-width="2.5" /> Gender Equity</div>
             <h3>Women in Coffee Leadership Initiative</h3>
             <p>
-              Women perform the majority of farm labor yet historically receive less than 20% of agricultural proceeds. AFRICOFF guarantees direct bank/mobile-money payouts to female heads of household, supports female-led producer groups, and sponsors agronomy leadership academies.
+              Women perform the majority of farm labor yet historically receive less than 20% of agricultural proceeds. AFRICOFF provides direct bank and mobile-money payouts to female heads of household, supports female-led producer groups, and sponsors agronomy leadership academies.
             </p>
             <div class="impact-stat-pill">
               <strong>40%+</strong> Women-Led Producer Groups

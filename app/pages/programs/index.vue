@@ -50,11 +50,22 @@ useSeoMeta({
 }
 
 .program-details li {
+  position: relative;
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.55;
-  padding-left: 1rem;
-  border-left: 2px solid var(--gold);
+  padding-left: 1.1rem;
+}
+
+.program-details li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
 }
 
 .program-image {

@@ -8,13 +8,10 @@ const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
 const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'About Us', path: '/about' },
-  { name: 'Activities', path: '/activities' },
-  { name: 'Out-Growers', path: '/out-growers' },
-  { name: 'Value Chains', path: '/value-chains' },
-  { name: 'Products', path: '/products' },
-  { name: 'Impact', path: '/impact' },
+  { name: 'About', path: '/about' },
+  { name: 'Coffee', path: '/products' },
+  { name: 'Farmers', path: '/out-growers' },
+  { name: 'Sustainability', path: '/impact' },
   { name: 'News', path: '/news' },
   { name: 'Contact', path: '/contact' },
 ]
@@ -105,8 +102,8 @@ onUnmounted(() => {
 
         <!-- CTA Action -->
         <div class="nav-cta-wrapper">
-          <NuxtLink to="/contact" class="btn-gold btn-sm">
-            <span>Partner With Us</span>
+          <NuxtLink to="/contact?product=Green%20Coffee%20Samples" class="btn-gold btn-sm">
+            <span>Request Samples</span>
             <ArrowUpRight class="btn-icon" :size="16" :stroke-width="2.5" />
           </NuxtLink>
         </div>
@@ -157,8 +154,8 @@ onUnmounted(() => {
           </NuxtLink>
         </nav>
         <div class="mobile-drawer-footer">
-          <NuxtLink to="/contact" class="btn-gold" style="width: 100%; justify-content: center;" @click="closeMobileMenu">
-            <span>Partner With Us</span>
+          <NuxtLink to="/contact?product=Green%20Coffee%20Samples" class="btn-gold" style="width: 100%; justify-content: center;" @click="closeMobileMenu">
+            <span>Request Samples</span>
             <ArrowUpRight class="btn-icon" :size="16" :stroke-width="2.5" />
           </NuxtLink>
           <div class="mobile-contact-info">

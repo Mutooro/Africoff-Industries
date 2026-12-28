@@ -120,7 +120,9 @@ async function handleSubscribe() {
       <div class="footer-bottom">
         <p>© {{ new Date().getFullYear() }} AFRICOFF Industries (U) Limited. All rights reserved.</p>
         <div class="footer-bottom-links">
-          <NuxtLink to="/privacy">Privacy & EUDR Policy</NuxtLink>
+          <NuxtLink to="/privacy">Privacy &amp; EUDR Policy</NuxtLink>
+          <span>·</span>
+          <NuxtLink to="/cookies">Cookie Policy</NuxtLink>
           <span>·</span>
           <NuxtLink to="/contact">Terms of Supply</NuxtLink>
           <span>·</span>
